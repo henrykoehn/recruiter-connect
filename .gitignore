@@ -6,4 +6,5 @@ recruiter_matches_*.csv
 recruiters/
 .env
 .venv/
+graphify-out/
 venv/
