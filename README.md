@@ -58,6 +58,22 @@ become unreliable at producing valid structured JSON as the array gets
 longer, so smaller batches trade a couple extra LLM calls for much better
 reliability. Batches are re-merged and re-sorted by fit score afterward.
 
+## Web UI
+
+A Streamlit front end (`app.py`) wraps `connect.py` unchanged — same
+resume-extraction and ranking pipeline, just a form instead of CLI flags:
+
+```bash
+streamlit run app.py
+```
+
+Upload a resume PDF, enter a company (+ optional domain, provider, role
+context, and max-results slider), and submit. Results render as ranked
+cards with fit score, rationale, and an editable draft note per contact.
+Batches run sequentially against whatever `DEFAULT_MODEL` is configured, so
+on local Ollama a 10-contact search still takes several minutes — see Notes
+below.
+
 ## Notes
 
 - Company -> domain resolution for the Hunter adapter is a naive guess
@@ -65,3 +81,9 @@ reliability. Batches are re-merged and re-sorted by fit score afterward.
 - LinkedIn has no public API for "recruiters at company X" and scraping it
   directly risks account restriction — that's why this uses Hunter.io (or
   your own manually-collected list) instead of touching linkedin.com.
+- Ranking is slow on local Ollama: two 5-candidate batches took ~2.5-4.5
+  minutes end-to-end in testing (gemma4:latest, CPU inference). Ollama also
+  serves one request at a time by default (`-np 1`), so parallelizing the
+  batch loop wouldn't speed local runs up — only switching `DEFAULT_MODEL`
+  to a cloud provider (Gemini/Anthropic, already supported in
+  `providers.json`) would.
