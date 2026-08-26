@@ -1,0 +1,42 @@
+A candidate is targeting **{{ company }}**{% if position_title %} for a **{{ position_title }}**-type role{% endif %}. Below is their resume (flattened to text) and a list of recruiting/talent-acquisition contacts found at that company.
+
+**Candidate resume:**
+{{ resume_text }}
+
+**Candidate contacts at {{ company }}:**
+{{ candidates_data }}
+
+**Task:**
+For EACH contact in the list above, evaluate how worthwhile it would be for the candidate to connect with them on LinkedIn, and draft a short, genuine-sounding connection note.
+
+**Scoring criteria (fit_score, 0-100):**
+1. Title relevance — a "Technical Recruiter" or "Engineering Recruiter" title scores higher than generic "HR"/"People" titles for a technical candidate.
+2. Any explicit overlap between the contact's apparent focus area (from title/department) and the candidate's skills/experience.
+3. Seniority that suggests they'd actually process an application (avoid scoring very senior HR leadership above hands-on recruiters, since they're less likely to personally respond).
+4. Data completeness — a contact with a LinkedIn URL is more actionable than one without (see each contact's `linkedin_url` field in the data above); do not penalize fit_score for a missing LinkedIn URL, but note it in the rationale.
+
+**Draft note rules (HARD REQUIREMENTS):**
+- Each `draft_note` MUST be {{ "<=300 characters" }} — LinkedIn's connection-note limit. This is a hard cap; do not exceed it.
+- Reference something concrete and specific from the candidate's resume (a skill, project, or role) — never a generic "I'd love to connect" with no substance.
+- Keep the tone natural and low-pressure, as if the candidate wrote it themselves — no corporate/marketing language.
+- Do not fabricate shared connections, mutual acquaintances, or claims not supported by the resume.
+
+**Output requirements:**
+- Include exactly one entry per input contact, referenced by its exact `name` string from the data above (do not drop, duplicate, or invent names) — unless the input list is empty.
+- Return between 1 and {{ target_count }} entries, highest fit_score first, if the input list has more than {{ target_count }} contacts — otherwise return all of them.
+- Each entry needs ONLY these four fields — do not include title, linkedin_url, email, or company; those are already known and will be attached separately:
+
+```json
+{
+  "candidates": [
+    {
+      "name": "Contact name, copied exactly from the data above",
+      "fit_score": 0,
+      "rationale": "One or two sentences on why this contact is/isn't worth prioritizing.",
+      "draft_note": "The <=300 character LinkedIn connection note."
+    }
+  ]
+}
+```
+
+Respond only with valid JSON, no additional text.

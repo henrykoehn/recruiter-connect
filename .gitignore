@@ -1,0 +1,9 @@
+**/*.pyc
+__pycache__/
+resume/*.pdf
+cache/
+recruiter_matches_*.csv
+recruiters/
+.env
+.venv/
+venv/

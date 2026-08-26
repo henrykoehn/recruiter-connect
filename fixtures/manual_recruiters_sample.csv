@@ -1,0 +1,8 @@
+name,title,linkedin_url,email,notes
+Jane Doe,Technical Recruiter,https://linkedin.com/in/janedoe-fixture,jane.doe@fixtureco.com,Focuses on backend/infra hiring
+John Smith,Senior Engineering Recruiter,https://linkedin.com/in/johnsmith-fixture,john.smith@fixtureco.com,
+Maria Lopez,Talent Acquisition Partner,https://linkedin.com/in/marialopez-fixture,maria.lopez@fixtureco.com,
+Alex Kim,University Recruiter,https://linkedin.com/in/alexkim-fixture,alex.kim@fixtureco.com,New-grad focused
+Priya Patel,VP of People,https://linkedin.com/in/priyapatel-fixture,priya.patel@fixtureco.com,Senior HR leadership - lower response likelihood
+Tom Wu,Software Engineer,https://linkedin.com/in/tomwu-fixture,tom.wu@fixtureco.com,Not a recruiter - included to test ranking discrimination
+Sam Lee,Product Manager,https://linkedin.com/in/samlee-fixture,sam.lee@fixtureco.com,Not a recruiter

@@ -1,0 +1,11 @@
+{
+  "default_source": "hunter",
+  "sources": {
+    "hunter": {
+      "api_key_env": "HUNTER_API_KEY"
+    },
+    "manual_csv": {
+      "default_dir": "recruiters"
+    }
+  }
+}
