@@ -98,3 +98,7 @@ below.
   License, Copyright (c) 2025 HackerRank; see [`LICENSE-hiring-agent`](LICENSE-hiring-agent).
 - `pymupdf_rag.py` is originally from Artifex's PyMuPDF and is licensed under
   the GNU AGPL v3 (see the header in that file).
+
+## License
+
+[GNU AGPL v3](LICENSE). The project includes AGPL-licensed code (`pymupdf_rag.py`) and depends on PyMuPDF, which is also AGPL. Files from hiring-agent keep their MIT notice; see [Credits](#credits).
