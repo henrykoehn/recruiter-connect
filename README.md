@@ -5,10 +5,11 @@ recruiter/talent-acquisition contacts at that company, each with a fit score,
 a rationale, and a drafted LinkedIn connection note (<=300 chars). You send
 the connections yourself — nothing here automates LinkedIn actions.
 
-Sibling project to `hiring-agent`, reusing its resume-parsing (PDF -> JSON
-Resume) and LLM-provider plumbing (local Ollama by default, same as
-hiring-agent), inverted: instead of scoring a candidate against a job, it
-scores recruiter contacts against your resume.
+Built on top of HackerRank's open-source
+[hiring-agent](https://github.com/interviewstreet/hiring-agent), reusing its
+resume parsing (PDF to JSON Resume) and LLM-provider plumbing (local Ollama by
+default), but inverted: instead of scoring a candidate against a job, it
+scores recruiter contacts against your resume. See [Credits](#credits).
 
 ## Setup
 
@@ -87,3 +88,13 @@ below.
   batch loop wouldn't speed local runs up — only switching `DEFAULT_MODEL`
   to a cloud provider (Gemini/Anthropic, already supported in
   `providers.json`) would.
+
+## Credits
+
+- `config.py`, `providers.json`, and `pymupdf_rag.py` come unchanged from
+  [interviewstreet/hiring-agent](https://github.com/interviewstreet/hiring-agent),
+  `llm_utils.py` is lightly modified, and `pdf.py`, `models.py`, and
+  `transform.py` are adapted from it. MIT
+  License, Copyright (c) 2025 HackerRank; see [`LICENSE-hiring-agent`](LICENSE-hiring-agent).
+- `pymupdf_rag.py` is originally from Artifex's PyMuPDF and is licensed under
+  the GNU AGPL v3 (see the header in that file).
